@@ -2,16 +2,36 @@
 
 Khata Bol (खाता बोल): a voice-first udhaar ledger and payment follow-up assistant for Indian kirana shopkeepers. Built for the Scaler × Wispr Flow India Runs on Voice Hackathon.
 
-## What to submit
+## Official build requirements: checklist
 
-| Item | Where | Status |
-|---|---|---|
-| Source code | https://github.com/sisonpiy-droid/khata-bol | Ready |
-| Live demo | https://khata-bol-umber.vercel.app (no login) | Ready. Data on the hosted demo is not permanent, see below |
-| Run it yourself | `docker compose up`, then http://localhost:8787 | Written and reviewed; not run on the build machine (no Docker) |
-| Demo video | Record from [DEMO-SCRIPT.md](DEMO-SCRIPT.md) (3 minutes) | **You** |
-| Pitch deck | Content in [docs/PITCH.md](docs/PITCH.md) (market and cost figures marked "verify") | **You** to verify figures and design the slides |
-| Wispr Flow evidence | [WISPR-FLOW-WORKFLOW.md](WISPR-FLOW-WORKFLOW.md) | **You**: only you can show real usage |
+Submit once, by **30 Nov, 11:59 pm**. Three things are required: code on GitHub, a demo video on YouTube, and a pitch deck PDF. A live link is optional.
+
+**1. Code on GitHub** (the organisers start your app from this code; if it does not start, the build cannot move ahead)
+
+| Rule | Status |
+|---|---|
+| Public GitHub project | Done: https://github.com/sisonpiy-droid/khata-bol |
+| Docker file named `docker-compose.yml` | Done (renamed from `compose.yaml`) |
+| App on a port in `docker-compose.yml`, showing the app, not a default page | Done: `8787:8787`, the main screen opens at http://localhost:8787 |
+| Starts and shows the main screen with no secret keys | Done: keyless parser; the home screen says "AI enhancement not configured" |
+| `.env.example` with placeholder values; starts without a `.env` | Done |
+| Your own code, about 300 lines or more | Done: about 5,000 lines of source and tests written during the hackathon |
+| Docker itself | **Not run on the build machine (no Docker installed).** The production image contents were simulated by hand: production-only dependencies, no `.env`, built frontend, started the way the container starts it, and the 12-step smoke test passed against it. Please run `docker compose up` once yourself, or ask a friend to clone and start it (the organisers' own tip) |
+
+**2. Demo video on YouTube** (public or unlisted, 3 minutes or less): **You.** Record from [DEMO-SCRIPT.md](DEMO-SCRIPT.md).
+
+**3. Pitch deck as PDF.** They read the words, not the pictures, so export it with real text (do not choose "slides as pictures"). The deck covers the four required topics:
+
+| Required topic | Deck slide |
+|---|---|
+| Problem and solution: who has the problem and how the product solves it | 2 (problem), 5 to 7 (solution) |
+| Who it is for, and how many there could be | 3 (about 13 million kirana stores, sources in the notes) |
+| What it depends on, and what happens if it gets costly or stops working | 10 |
+| Launch plan: how you reach first users and grow | 13 |
+
+Deck link: https://claude.ai/artifact/NUpcvppn2GEbWtqmUACJYL (download as PDF from the page). Before exporting, fill the dashed Wispr Flow evidence box on slide 12 with your real usage (see [WISPR-FLOW-WORKFLOW.md](WISPR-FLOW-WORKFLOW.md)).
+
+**4. Live link (optional, small bonus if it works):** https://khata-bol-umber.vercel.app. Anyone can open it with no login. Data on the hosted demo is temporary (see below). Check it works right before you submit: `npm run smoke -- https://khata-bol-umber.vercel.app`.
 
 ## One-minute path for a judge
 

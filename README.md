@@ -100,7 +100,7 @@ mic -> speech recognition -> text ──> POST /api/converse ──> state machi
 
 Deploy: `docker compose up`, or `railway.json` + `Dockerfile` as one Node service (`/health` reports readiness), or Vercel, where `api/index.js` runs the same Express app as a function. On Vercel the SQLite file lives in `/tmp`, so data is not permanent there. Steps in [RAILWAY.md](RAILWAY.md).
 
-Folders: `server/` (API, ledger, reports, commitments, dates, parser, dialogue), `src/` (React UI, voice, state machine), `test/`, `Dockerfile`, `compose.yaml`.
+Folders: `server/` (API, ledger, reports, commitments, dates, parser, dialogue), `src/` (React UI, voice, state machine), `test/`, `Dockerfile`, `docker-compose.yml`.
 
 ## Languages
 
