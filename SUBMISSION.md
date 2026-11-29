@@ -49,7 +49,7 @@ No microphone? The text box and the "Try saying" chips run the same pipeline.
 |---|---|
 | Hindi/Hinglish and English work end to end with no API key | "Works in every Indian language" (Kannada is beta; Tamil, Telugu and Marathi need the optional AI key) |
 | Nothing is saved without an explicit spoken or tapped yes; mistakes are linked reversals | "Production ready" or "secure for real merchants" (demo sessions, not authentication) |
-| 105 automated tests, plus a smoke test that runs the demo story against the live site | "Real microphone accuracy is tested" (it has not been tested on a real microphone by the team) |
+| 111 automated tests, plus a smoke test that runs the demo story against the live site | "Real microphone accuracy is tested" (it has not been tested on a real microphone by the team) |
 | Reminders and notifications while the app is open | "Notifications work when the website is closed" (no background scheduler) |
 | Wispr Flow was used to dictate development prompts (only once you have the evidence) | "Khata Bol uses Wispr Flow's engine" (the official API is approval-only; not integrated) |
 

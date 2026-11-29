@@ -180,14 +180,14 @@ export function parse(text, customers, opts = {}) {
     isCancel: has(/\b(cancel|rehne do|rahne do|chhodo|chod do|mat karo|stop)\b/),
     hasPayment: strongPay || weakPay,
     weakPayment: weakPay,
-    hasCredit: has(/\b(udh?a+r|adhar|credit|lend|lent|borrow\w*|liya|liye|le gay[ea]|likh do|samaan|saman|saaman|maal|saudha|goods)\b/) || has(/\bko\b.*\b(diy[ea]|diya|di|de)\b/),
+    hasCredit: has(/\b(udh?a+r|adhar|credit|lend|lent|borrow\w*|liya|liye|le gay[ea]|likh do|likho|likh de|samaan|saman|saaman|maal|saudha|goods)\b/) || has(/\bko\b.*\b(diy[ea]|diya|di|de)\b/),
     wantsTotal: has(/\b(total|kul|sabka|sabhi|sab|everyone|overall)\b/),
     contextual: has(/\b(ab|abhi)\b/),
     pronoun: has(/\b(iski|iske|isko|iska|uski|uske|usko|uska|inki|inka|inko|isse|usse|same)\b/),
     priority: has(/\b(high|urgent|zaruri|zaroori|important)\b/) ? 'high' : has(/\bmedium\b/) ? 'medium' : has(/\blow\b/) ? 'low' : null,
     when: { date: w.date?.ymd ?? null, rolled: !!w.date?.rolled, dateOptions: w.dateOptions, time: w.time, timeOptions: w.timeOptions, daypart: w.daypart },
   }
-  f.isBalance = f.amountPaise == null && has(/\b(kitna|kitni|kitne|how much|balance|owe\w*|dues?|outstanding|baaki|baki|total|kul)\b/)
+  f.isBalance = f.amountPaise == null && (has(/\b(kitna|kitni|kitne|how much|balance|owe\w*|dues?|outstanding|baaki|baki|total|kul)\b/) || (!!f.nameRef && has(/\b(hisaab|hisab)\b/)))
   f.isNo = isNo
   f.isYes = short && !f.isNo && !f.isBalance && !f.isReverse && f.amountPaise == null && tokens.some((t) => YES.has(t)) && !f.hasCredit && !f.hasPayment
   if (f.isBalance) { f.hasCredit = false; f.hasPayment = false; f.weakPayment = false }
@@ -210,6 +210,7 @@ export function parse(text, customers, opts = {}) {
   else if (has(/\boverdue\b/)) report = { kind: has(/\b(kitni|kitna|total|how much)\b/) ? 'overdue_total' : 'overdue_list' }
   else if (has(/\b(sabse zyada|sabse jyada|sabse jada|highest|most)\b/) && has(/\b(udhaar|baaki|owe|owes)\b/)) report = { kind: 'top_debtor' }
   else if (has(/\b(sabse pehle|pehle kisse|first)\b/) && has(/\b(paise|payment|lene|collect|vasool)\b/)) report = { kind: 'collect_first' }
+  else if (!f.nameRef && has(/\b(kaun kaun|kis kis|kaunse|kaun|who|which)\b/) && has(/\b(udh?aar|baaki|baki|owe|owes|dues)\b/) && !has(/\b(due|payment|payments)\b/)) report = { kind: 'owing_list' }
   else if (dueQuery) report = { kind: 'due_list', date: w.date?.ymd ?? null, onlyHigh: f.priority === 'high' }
   else if (weekly && (hisaab || has(/\b(udhaar|credit|payment|mili|aayi|received)\b/)))
     report = { kind: hisaab ? 'weekly' : has(/\b(payment|mili|aayi|received)\b/) && !has(/\b(udhaar|credit)\b/) ? 'weekly_payment' : 'weekly_credit' }
@@ -222,7 +223,7 @@ export function parse(text, customers, opts = {}) {
   // ---- reminders, due dates and priorities
   const reminderWord = has(/\b(yaad|remind\w*|dilana|dilaana|dila do)\b/)
   const dueWord = has(/\b(due|leni|lene|lena|lenge|dena|dene|deni|collect)\b/) || has(/\b(karni|karna)\b.*\bpayment\b|\bpayment\b.*\b(karni|karna)\b/)
-  f.isFollowUp = !report && (reminderWord || dueWord) && !(has(/\breminder\b/) && has(/\b(cancel|hatao|delete|remove|band)\b/))
+  f.isFollowUp = !report && (reminderWord || (dueWord && !has(/\b(kitna|kitne|kitni|how much)\b/))) && !(has(/\breminder\b/) && has(/\b(cancel|hatao|delete|remove|band)\b/))
   f.cancelFollowUp = !report && has(/\breminder\b/) && has(/\b(cancel|hatao|delete|remove|band)\b/)
   f.followEdit = !report && has(/\breminder\b/) && has(/\b(kar do|kardo|karo|kar dijiye|badal|change|shift)\b/) && !has(/\b(laga|set|dilana|yaad)\b/) && !f.cancelFollowUp
   f.setPriority = !report && !f.isFollowUp && !f.followEdit && f.priority !== null && has(/\b(priority|urgent|zaruri|zaroori|important)\b/) && has(/\b(kar|karo|set|rakho|mark|banao)\b/)

@@ -235,6 +235,19 @@ function CardFor({ card, dlg, busy, actions }) {
       ) : <p className="text-muted py-2">Nothing here.</p>}
     </Card>
   )
+  if (card.kind === 'owing') return (
+    <Card className={wrap}>
+      <h4 className="font-display text-lg font-extrabold">{card.title} <Chip>{card.items.length}</Chip></h4>
+      {card.items.length ? (
+        <ul className="divide-y divide-line">{card.items.slice(0, 8).map((c) => (
+          <li key={c.id} className="flex items-center gap-3 py-2.5">
+            <Avatar name={c.name} size="w-9 h-9 text-sm" />
+            <span className="min-w-0 flex-1 font-bold truncate">{c.name}</span>
+            <span className="font-display font-extrabold text-brick">{inr(c.balance_paise)}</span>
+          </li>))}</ul>
+      ) : <p className="text-muted py-2">Nobody owes anything.</p>}
+    </Card>
+  )
   if (card.kind === 'report') {
     const r = card.report
     return (

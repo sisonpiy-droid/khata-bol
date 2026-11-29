@@ -35,6 +35,11 @@ export function answer(db, shopId, report, now = new Date()) {
       const total = rows.reduce((s, c) => s + Math.max(c.balance_paise, 0), 0)
       return { key: report.kind === 'overdue_list' ? 'overdue_list' : 'overdue_total', vars: { items: rows.map(item), count: rows.length, total }, card: { kind: 'list', title: 'Overdue', items: rows } }
     }
+    case 'owing_list': { // everyone who owes money, biggest first
+      const rows = L.listCustomers(db, shopId).filter((c) => c.balance_paise > 0).sort((a, b) => b.balance_paise - a.balance_paise)
+      const total = rows.reduce((s, c) => s + c.balance_paise, 0)
+      return { key: 'owing_list', vars: { items: rows.map((c) => ({ name: c.name, amount: c.balance_paise })), total }, card: { kind: 'owing', title: 'Who owes you', items: rows.map((c) => ({ id: c.id, name: c.name, balance_paise: c.balance_paise })) } }
+    }
     case 'top_debtor': {
       const top = L.listCustomers(db, shopId).filter((c) => c.balance_paise > 0).sort((a, b) => b.balance_paise - a.balance_paise)[0]
       return { key: 'top_debtor', vars: { top: top ? { name: top.name, amount: top.balance_paise } : null }, card: top ? { kind: 'balance', customer: { id: top.id, name: top.name }, balance_paise: top.balance_paise } : null }

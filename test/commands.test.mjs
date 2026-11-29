@@ -193,3 +193,51 @@ test('settled and reversed items are not offered as payments to collect', async 
     assert.doesNotMatch(brief, /overdue/)
   } finally { clock.now = () => NOW }
 })
+
+// ---------------------------------------------------------------- everyday phrasings found by scripts/phrases.mjs
+test('"Ramesh ke naam 500 likho" is a credit entry that asks for confirmation', async () => {
+  const r = rig()
+  const x = await r.talk('Ramesh ke naam 500 likho', { reply: 'en-IN' })
+  assert.equal(x.state, 'awaiting_confirmation')
+  assert.match(x.say, /Add 500 rupees credit to Ramesh/)
+})
+
+test('"Ramesh ka hisaab batao" is a balance question, while "Aaj ka hisaab batao" stays the day report', async () => {
+  const r = rig()
+  await r.talk('Ramesh ko 500 rupaye udhaar diye')
+  await r.talk('haan')
+  const x = await r.talk('Ramesh ka hisaab batao', { reply: 'en-IN' })
+  assert.match(x.say, /Ramesh owes 500 rupees/)
+  const d = await r.talk('Aaj ka hisaab batao', { reply: 'en-IN' })
+  assert.equal(d.card.kind, 'report')
+})
+
+test('"Suresh ke kitne paise dene hain" asks how much; it is not a reminder request', async () => {
+  const r = rig()
+  const x = await r.talk('Suresh ke kitne paise dene hain', { reply: 'en-IN' })
+  assert.equal(x.state, 'idle')
+  assert.match(x.say, /Suresh owes 450 rupees/)
+  assert.equal(r.rows().length, 0)
+})
+
+test('"kaun kaun udhaar mein hai" lists everyone who owes, biggest first, with a card', async () => {
+  const r = rig()
+  const x = await r.talk('kaun kaun udhaar mein hai', { reply: 'en-IN' })
+  assert.equal(x.card.kind, 'owing')
+  assert.deepEqual(x.card.items.map((c) => c.name), ['Kavita', 'Rameshwar', 'Suresh'])
+  assert.match(x.say, /3 customers owe you: Kavita 800 rupaye, Rameshwar 800 rupaye, Suresh 450 rupaye\. 2050 rupees in total\./)
+})
+
+test('a "who is due today" question is not mistaken for "who owes me"', async () => {
+  const r = rig({ keepDemoFollowUps: true })
+  const x = await r.talk('Aaj kis kis ki payment due hai?', { reply: 'en-IN' })
+  assert.equal(x.card.kind, 'list')
+})
+
+test('English counts use the singular for one and the plural otherwise', async () => {
+  const { say } = await import('../server/say.js')
+  assert.equal(say('en-IN', 'overdue_total', { count: 1, total: 45000 }), '1 payment is overdue; that customer owes 450 rupees in total.')
+  assert.equal(say('en-IN', 'overdue_total', { count: 2, total: 90000 }), '2 payments are overdue; those customers owe 900 rupees in total.')
+  assert.match(say('en-IN', 'report_daily', { day: 'today', entries: 0, credit: 0, payment: 0, dueCount: 1, overdueCount: 1 }), /1 customer has a payment due\. 1 payment is overdue\./)
+  assert.match(say('en-IN', 'total', { count: 1, total: 50000 }), /^1 customer owes 500 rupees in total\./)
+})
