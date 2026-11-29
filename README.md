@@ -1,6 +1,6 @@
 # Khata Bol · खाता बोल
 
-![Node](https://img.shields.io/badge/node-24-339933) ![Tests](https://img.shields.io/badge/tests-111%20passing-1f6b3a) ![Docker](https://img.shields.io/badge/docker-compose-2496ED)
+[![CI](https://github.com/sisonpiy-droid/khata-bol/actions/workflows/ci.yml/badge.svg)](https://github.com/sisonpiy-droid/khata-bol/actions/workflows/ci.yml) ![Node](https://img.shields.io/badge/node-24-339933) ![Tests](https://img.shields.io/badge/tests-111%20passing-1f6b3a) ![Docker](https://img.shields.io/badge/docker-compose-2496ED)
 
 **Live:** https://khata-bol-umber.vercel.app · **Judges:** [Submission pack](SUBMISSION.md) · **Docs:** [Architecture](docs/ARCHITECTURE.md) · [API](docs/API.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
