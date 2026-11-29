@@ -16,7 +16,7 @@ Submit once, by **30 Nov, 11:59 pm**. Three things are required: code on GitHub,
 | Starts and shows the main screen with no secret keys | Done: keyless parser; the home screen says "AI enhancement not configured" |
 | `.env.example` with placeholder values; starts without a `.env` | Done |
 | Your own code, about 300 lines or more | Done: about 5,000 lines of source and tests written during the hackathon |
-| Docker itself | **Not run on the build machine (no Docker installed).** The production image contents were simulated by hand: production-only dependencies, no `.env`, built frontend, started the way the container starts it, and the 12-step smoke test passed against it. Please run `docker compose up` once yourself, or ask a friend to clone and start it (the organisers' own tip) |
+| Docker itself | **Not run on the build machine (no Docker installed).** The production image contents were simulated by hand: production-only dependencies, no `.env`, built frontend, started the way the container starts it, and the 12-step smoke test passed against it. The lockfile was also checked to install for Linux x64 (the container's platform), including the native build tools, and the Dockerfile retries flaky networks. Please run `docker compose up` once yourself, or ask a friend to clone and start it (the organisers' own tip) |
 
 **2. Demo video on YouTube** (public or unlisted, 3 minutes or less): **You.** Record from [DEMO-SCRIPT.md](DEMO-SCRIPT.md).
 
