@@ -29,7 +29,7 @@ Submit once, by **30 Nov, 11:59 pm**. Three things are required: code on GitHub,
 | What it depends on, and what happens if it gets costly or stops working | 10 |
 | Launch plan: how you reach first users and grow | 13 |
 
-Deck: export it as PDF from the deck page (the deck page is private to you, so submit the PDF, not a link). Before exporting, fill the dashed Wispr Flow evidence box on slide 12 with your real usage (see [WISPR-FLOW-WORKFLOW.md](WISPR-FLOW-WORKFLOW.md)).
+Deck: export it as PDF from the deck page (the deck page is private to you, so submit the PDF, not a link). Slide 12 shows the optional dictation field (text dictated with Wispr Flow goes through the same confirmation) and says plainly that Wispr Flow's API is not integrated. If you really used Wispr Flow while building, add one plain sentence about it to that slide (see [WISPR-FLOW-WORKFLOW.md](WISPR-FLOW-WORKFLOW.md)); say nothing you did not do.
 
 **4. Live link (optional, small bonus if it works):** https://khata-bol-umber.vercel.app. Anyone can open it with no login. Data on the hosted demo is temporary (see below). Check it works right before you submit: `npm run smoke -- https://khata-bol-umber.vercel.app`.
 
