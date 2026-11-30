@@ -29,7 +29,7 @@ Submit once, by **30 Nov, 11:59 pm**. Three things are required: code on GitHub,
 | What it depends on, and what happens if it gets costly or stops working | 10 |
 | Launch plan: how you reach first users and grow | 13 |
 
-Deck link: https://claude.ai/artifact/NUpcvppn2GEbWtqmUACJYL (download as PDF from the page). Before exporting, fill the dashed Wispr Flow evidence box on slide 12 with your real usage (see [WISPR-FLOW-WORKFLOW.md](WISPR-FLOW-WORKFLOW.md)).
+Deck: export it as PDF from the deck page (the deck page is private to you, so submit the PDF, not a link). Before exporting, fill the dashed Wispr Flow evidence box on slide 12 with your real usage (see [WISPR-FLOW-WORKFLOW.md](WISPR-FLOW-WORKFLOW.md)).
 
 **4. Live link (optional, small bonus if it works):** https://khata-bol-umber.vercel.app. Anyone can open it with no login. Data on the hosted demo is temporary (see below). Check it works right before you submit: `npm run smoke -- https://khata-bol-umber.vercel.app`.
 
